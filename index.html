@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>書的解剖、千年流轉與愛書之道 — 圖書結構、演變與愛書學習指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Semantic */
+      --positive: #4a5d46;
+      --warning: #6e5534;
+      --focus: #1c1b18;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .label-zh {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--secondary);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .masthead-text {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background-color: var(--surface-container);
+    }
+    .chapter-link .nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Washi spine cards */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-tag {
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .btn-tag[aria-pressed="true"],
+    .btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Section 1: Book Anatomy */
+    .anatomy-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .anatomy-canvas-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .anatomy-svg-wrap {
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anatomy-svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      display: block;
+    }
+    .hotspot-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .hotspot-group:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .hotspot-badge {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .hotspot-num {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .hotspot-group.is-active .hotspot-badge {
+      fill: var(--tertiary);
+      stroke: var(--tertiary);
+    }
+    .hotspot-group.is-active .hotspot-num {
+      fill: var(--on-error);
+    }
+    .hotspot-region {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .hotspot-group.is-active .hotspot-region {
+      fill: var(--surface-container-high);
+      stroke: var(--tertiary);
+      stroke-dasharray: 4 2;
+    }
+    .hotspot-group.is-dimmed {
+      opacity: 0.35;
+    }
+
+    .anatomy-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .anatomy-detail {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .anatomy-part-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .part-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .part-pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .part-pill-btn[aria-current="true"] {
+      background-color: var(--surface-container-high);
+      border-left-color: var(--tertiary);
+      border-color: var(--outline);
+    }
+    .part-pill-btn.is-dimmed {
+      opacity: 0.45;
+    }
+    .part-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Tag badge */
+    .tag-square {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      width: fit-content;
+    }
+
+    /* Interactive Section 2: Evolution Timeline */
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      display: grid;
+      gap: 2px;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .stage-btn[aria-selected="true"] {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+      border-top: 3px solid var(--tertiary);
+    }
+    .stage-btn .stage-era {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .stage-btn .stage-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .evolution-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      align-items: center;
+    }
+    .evolution-visual {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+    }
+    .evolution-visual svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+    .evolution-content {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meter-list {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .meter-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 48px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .meter-track {
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .meter-fill.is-accent {
+      background-color: var(--data-2);
+    }
+    .meter-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    /* Kiln Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .kiln-table thead th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    .kiln-table tbody tr.is-active-row {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Section 3: Collections & Classification */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .collection-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .collection-card.is-hidden {
+      display: none;
+    }
+    .collection-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .collection-meta {
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Classification Workbench */
+    .classifier-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .ddc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .ddc-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: 2px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ddc-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .ddc-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ddc-btn[aria-pressed="true"] .ddc-num {
+      color: var(--on-primary);
+    }
+    .ddc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .ddc-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .ddc-detail {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .case-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      align-items: start;
+    }
+    .case-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .case-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      color: var(--on-surface);
+    }
+    .case-btn[aria-pressed="true"] {
+      background-color: var(--surface-container-high);
+      border-left-color: var(--tertiary);
+    }
+    .case-result {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .call-number-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      width: fit-content;
+    }
+
+    /* Section 4: Care Scenarios & Pledge Checklist */
+    .care-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .scenario-tab {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .scenario-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .scenario-tab.is-answered {
+      border-bottom: 2px solid var(--positive);
+    }
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .choice-btn.is-correct {
+      border-left: var(--rule-moss-left);
+      background-color: var(--surface-container);
+    }
+    .choice-btn.is-incorrect {
+      border-left: var(--rule-cinnabar-left);
+      background-color: var(--surface-container);
+    }
+    .feedback-panel {
+      background-color: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-warning {
+      border-left-color: var(--tertiary);
+    }
+
+    .pledge-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pledge-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pledge-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+    .pledge-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries */
+    @container (min-width: 680px) {
+      .collection-card-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 780px) {
+      .anatomy-stage,
+      .evolution-stage,
+      .case-lab,
+      .care-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .masthead-top {
+        flex-direction: column;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        align-self: flex-start;
+      }
+      .meter-row {
+        grid-template-columns: 96px minmax(0, 1fr) 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-text">
+          <span class="mono-code">GUIDE · BOOK LITERACY &amp; LIBRARY PRACTICE</span>
+          <h1 class="display-title">書的解剖、千年流轉與愛書之道</h1>
+          <p class="subhead-moss">從一冊圖書的內外構造、載體演變到多元館藏與日常護書實踐，陪每位讀者真正讀懂手邊的每一本書</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">圖書與閱讀</div>
+      </div>
+
+      <p class="prose">
+        當我們從圖書館書架取下一本書，指尖碰觸到的不只是紙張與文字，更是一套歷經數千年演進的知識容器。認識書籍的結構，能幫你更快找到需要的資訊；理解載體的歷史與多元館藏型態，能拓展閱讀的邊界；而養成愛書護書的態度，則是對下一位借閱者最直接的溫柔。
+      </p>
+
+      <div class="washi-grid" aria-label="學習單元總覽">
+        <div class="washi-card">
+          <span class="mono-code">01 · ANATOMY</span>
+          <div class="value">13 處構造</div>
+          <div class="note">外部裝幀與內部編排各有分工，亦是圖書館主題編目的線索</div>
+        </div>
+        <div class="washi-card">
+          <span class="mono-code">02 · EVOLUTION</span>
+          <div class="value">6 段演變</div>
+          <div class="note">從結繩、甲骨竹簡、造紙印刷走到今日紙電共融的多元館藏</div>
+        </div>
+        <div class="washi-card">
+          <span class="mono-code">03 · STEWARDSHIP</span>
+          <div class="value">000–900</div>
+          <div class="note">認識圖書館十大分類定位知識，並在日常借閱中實踐護書</div>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="章節導覽">
+        <a class="chapter-link" href="#structure"><span class="nav-num">01</span> 圖書結構與功能</a>
+        <a class="chapter-link" href="#evolution"><span class="nav-num">02</span> 書籍的演變與發展</a>
+        <a class="chapter-link" href="#collections"><span class="nav-num">03</span> 多元館藏與分類定位</a>
+        <a class="chapter-link" href="#care"><span class="nav-num">04</span> 愛書態度與護書實踐</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-grid" style="padding: 0; max-width: none; width: 100%;">
+      <!-- Chapter 1: Book Structure & Function -->
+      <section id="structure" class="chapter-section" aria-labelledby="structure-heading">
+        <div class="section-header">
+          <span class="mono-code">CHAPTER 01 · STRUCTURE &amp; FUNCTION</span>
+          <h2 id="structure-heading" class="section-title">打開一本書前，先讀懂它的內外零件與功能</h2>
+          <p class="prose">
+            一本書就像精密設計的建築：外部結構負責保護書頁、呈現門面與在書架上被辨識；內部結構則引導讀者掌握架構、核對出版資訊並延伸查考。同時，圖書館館員在為新書進行「主題分析」時，也會透過<strong>實體檢視</strong>（封面、書衣、題名、目次等）與<strong>內容檢視</strong>，決定這本書該放進哪一個知識類目。
+          </p>
+        </div>
+
+        <div class="btn-row" role="toolbar" aria-label="圖書解剖視角與檢視篩選">
+          <button type="button" class="btn" id="view-exterior-btn" aria-pressed="true" onclick="setAnatomyView('exterior')">
+            外部裝幀結構（7 處）
+          </button>
+          <button type="button" class="btn" id="view-interior-btn" aria-pressed="false" onclick="setAnatomyView('interior')">
+            內部編排結構（6 處）
+          </button>
+          <button type="button" class="btn btn-tag" id="clue-all-btn" aria-pressed="true" onclick="setClueFilter('all')">
+            全部功能
+          </button>
+          <button type="button" class="btn btn-tag" id="clue-catalog-btn" aria-pressed="false" onclick="setClueFilter('catalog')">
+            標出編目主題線索
+          </button>
+          <button type="button" class="btn btn-tag" id="clue-care-btn" aria-pressed="false" onclick="setClueFilter('care')">
+            標出容易受損部位
+          </button>
+        </div>
+
+        <div class="anatomy-stage">
+          <div class="anatomy-canvas-box">
+            <div class="label-zh" id="anatomy-view-caption">外部裝幀視圖 — 點選圖上編號或右側清單查看細節</div>
+            <div class="anatomy-svg-wrap">
+              <!-- Exterior SVG -->
+              <svg id="svg-exterior" class="anatomy-svg" viewBox="0 0 560 380" role="img" aria-label="圖書外部裝幀結構示意圖">
+                <!-- Book shadow base line -->
+                <line x1="65" y1="342" x2="495" y2="342" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+                <!-- Back cover (封底) -->
+                <polygon points="150,70 430,45 450,295 170,320" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <!-- Page block / Fore-edge (書口) -->
+                <polygon points="415,52 442,64 462,306 435,296" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="424" y1="60" x2="443" y2="300" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="432" y1="62" x2="452" y2="302" stroke="var(--outline-variant)" stroke-width="1" />
+                <!-- Top edge (天頭) -->
+                <polygon points="148,70 415,52 442,64 176,84" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <!-- Endpaper peek (蝴蝶頁) -->
+                <polygon points="168,84 198,82 214,322 184,324" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+
+                <!-- Spine (書背) -->
+                <polygon points="122,78 156,74 176,328 142,332" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.8" />
+                <!-- Library call number label on spine -->
+                <rect x="136" y="258" width="26" height="44" transform="rotate(-4.5 149 280)" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+                <text x="149" y="275" font-family="var(--font-label)" font-size="8" fill="var(--on-surface)" text-anchor="middle">023</text>
+                <text x="149" y="287" font-family="var(--font-label)" font-size="7.5" fill="var(--tertiary)" text-anchor="middle">2410</text>
+
+                <!-- Front cover (封面) -->
+                <polygon points="156,74 415,55 436,308 176,328" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <!-- Dust jacket / Book jacket fold (書衣) -->
+                <polygon points="295,64 415,55 436,308 316,317" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="5 3" />
+                <text x="242" y="145" font-family="var(--font-headline)" font-size="22" font-weight="600" fill="var(--on-surface)" text-anchor="middle">書的解剖</text>
+                <text x="244" y="172" font-family="var(--font-body)" font-size="11" fill="var(--secondary)" text-anchor="middle">題名・作者・裝幀門面</text>
+                <rect x="200" y="196" width="88" height="2" fill="var(--tertiary)" />
+
+                <!-- Interactive Hotspots for Exterior -->
+                <g class="hotspot-group is-active" data-part="ext-cover" tabindex="0" role="button" aria-label="1. 封面" onclick="selectAnatomyPart('ext-cover')" onkeydown="handleSvgKey(event, 'ext-cover')">
+                  <polygon class="hotspot-region" points="166,86 290,77 308,308 184,318" />
+                  <circle class="hotspot-badge" cx="235" cy="110" r="14" />
+                  <text class="hotspot-num" x="235" y="110">1</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-jacket" tabindex="0" role="button" aria-label="2. 書衣（護封）" onclick="selectAnatomyPart('ext-jacket')" onkeydown="handleSvgKey(event, 'ext-jacket')">
+                  <polygon class="hotspot-region" points="295,64 415,55 436,308 316,317" />
+                  <circle class="hotspot-badge" cx="366" cy="138" r="14" />
+                  <text class="hotspot-num" x="366" y="138">2</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-spine" tabindex="0" role="button" aria-label="3. 書背與索書號" onclick="selectAnatomyPart('ext-spine')" onkeydown="handleSvgKey(event, 'ext-spine')">
+                  <polygon class="hotspot-region" points="122,78 156,74 176,328 142,332" />
+                  <circle class="hotspot-badge" cx="102" cy="212" r="14" />
+                  <line x1="116" y1="212" x2="138" y2="212" stroke="var(--outline)" stroke-width="1.2" />
+                  <text class="hotspot-num" x="102" y="212">3</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-foreedge" tabindex="0" role="button" aria-label="4. 書口（天頭、地腳、前口）" onclick="selectAnatomyPart('ext-foreedge')" onkeydown="handleSvgKey(event, 'ext-foreedge')">
+                  <polygon class="hotspot-region" points="415,52 442,64 462,306 435,296" />
+                  <circle class="hotspot-badge" cx="484" cy="182" r="14" />
+                  <line x1="470" y1="182" x2="446" y2="182" stroke="var(--outline)" stroke-width="1.2" />
+                  <text class="hotspot-num" x="484" y="182">4</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-corner" tabindex="0" role="button" aria-label="5. 書角與書帽" onclick="selectAnatomyPart('ext-corner')" onkeydown="handleSvgKey(event, 'ext-corner')">
+                  <rect class="hotspot-region" x="114" y="64" width="52" height="36" rx="2" />
+                  <circle class="hotspot-badge" cx="98" cy="78" r="14" />
+                  <line x1="112" y1="78" x2="128" y2="78" stroke="var(--outline)" stroke-width="1.2" />
+                  <text class="hotspot-num" x="98" y="78">5</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-back" tabindex="0" role="button" aria-label="6. 封底" onclick="selectAnatomyPart('ext-back')" onkeydown="handleSvgKey(event, 'ext-back')">
+                  <rect class="hotspot-region" x="422" y="246" width="38" height="58" rx="2" />
+                  <circle class="hotspot-badge" cx="484" cy="276" r="14" />
+                  <line x1="470" y1="276" x2="448" y2="276" stroke="var(--outline)" stroke-width="1.2" />
+                  <text class="hotspot-num" x="484" y="276">6</text>
+                </g>
+
+                <g class="hotspot-group" data-part="ext-endpaper" tabindex="0" role="button" aria-label="7. 蝴蝶頁" onclick="selectAnatomyPart('ext-endpaper')" onkeydown="handleSvgKey(event, 'ext-endpaper')">
+                  <polygon class="hotspot-region" points="168,84 198,82 214,322 184,324" />
+                  <circle class="hotspot-badge" cx="192" cy="346" r="14" />
+                  <line x1="192" y1="332" x2="192" y2="314" stroke="var(--outline)" stroke-width="1.2" />
+                  <text class="hotspot-num" x="192" y="346">7</text>
+                </g>
+              </svg>
+
+              <!-- Interior SVG -->
+              <svg id="svg-interior" class="anatomy-svg" viewBox="0 0 560 380" role="img" aria-label="圖書內部編排結構示意圖" style="display: none;">
+                <!-- Open book outer board -->
+                <rect x="44" y="42" width="472" height="296" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8" />
+                <!-- Left page -->
+                <rect x="56" y="52" width="222" height="276" fill="var(--background)" stroke="var(--outline)" stroke-width="1.4" />
+                <!-- Right page -->
+                <rect x="282" y="52" width="222" height="276" fill="var(--background)" stroke="var(--outline)" stroke-width="1.4" />
+                <!-- Center gutter -->
+                <line x1="280" y1="42" x2="280" y2="338" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Left page mock typography (Title page top / Copyright bottom) -->
+                <text x="167" y="96" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-surface)" text-anchor="middle">正題名與副題名</text>
+                <text x="167" y="118" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)" text-anchor="middle">著者 ・ 譯者 ・ 出版單位</text>
+                <line x1="100" y1="136" x2="234" y2="136" stroke="var(--outline-variant)" stroke-width="1" />
+
+                <!-- Copyright box -->
+                <rect x="82" y="218" width="170" height="82" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="94" y="240" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">ISBN 978-957-...</text>
+                <text x="94" y="258" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)">初版年月・版次・著作權</text>
+                <line x1="94" y1="274" x2="228" y2="274" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="94" y="290" font-family="var(--font-body)" font-size="9" fill="var(--secondary)">圖書的身分證（版權頁）</text>
+
+                <!-- Right page mock layout (Preface, TOC, Body+Charts, Index) -->
+                <rect x="304" y="70" width="84" height="62" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="346" y="96" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)" text-anchor="middle">序跋・導論</text>
+                <text x="346" y="114" font-family="var(--font-body)" font-size="8.5" fill="var(--on-surface-variant)" text-anchor="middle">寫作意旨與前言</text>
+
+                <rect x="398" y="70" width="86" height="62" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="441" y="96" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)" text-anchor="middle">目次（目錄）</text>
+                <text x="441" y="114" font-family="var(--font-label)" font-size="8.5" fill="var(--secondary)" text-anchor="middle">CH.01 .... P.12</text>
+
+                <!-- Body + Figures area -->
+                <rect x="304" y="146" width="180" height="106" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="316" y1="166" x2="404" y2="166" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="316" y1="180" x2="398" y2="180" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="316" y1="192" x2="394" y2="192" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="316" y1="204" x2="402" y2="204" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="316" y1="216" x2="380" y2="216" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <rect x="414" y="162" width="58" height="64" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1" />
+                <path d="M422 214 L436 190 L448 202 L464 176" fill="none" stroke="var(--tertiary)" stroke-width="1.8" />
+                <text x="394" y="242" font-family="var(--font-body)" font-size="9.5" fill="var(--on-surface-variant)" text-anchor="middle">正文、篇章標題與圖表插圖</text>
+
+                <!-- Backmatter area -->
+                <rect x="304" y="264" width="180" height="46" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="394" y="291" font-family="var(--font-body)" font-size="10" font-weight="500" fill="var(--on-surface)" text-anchor="middle">附註・參考書目・索引</text>
+
+                <!-- Interactive Hotspots for Interior -->
+                <g class="hotspot-group is-active" data-part="int-titlepage" tabindex="0" role="button" aria-label="8. 書名頁（扉頁）" onclick="selectAnatomyPart('int-titlepage')" onkeydown="handleSvgKey(event, 'int-titlepage')">
+                  <rect class="hotspot-region" x="74" y="66" width="186" height="90" rx="2" />
+                  <circle class="hotspot-badge" cx="78" cy="74" r="14" />
+                  <text class="hotspot-num" x="78" y="74">8</text>
+                </g>
+
+                <g class="hotspot-group" data-part="int-copyright" tabindex="0" role="button" aria-label="9. 版權頁" onclick="selectAnatomyPart('int-copyright')" onkeydown="handleSvgKey(event, 'int-copyright')">
+                  <rect class="hotspot-region" x="82" y="218" width="170" height="82" rx="2" />
+                  <circle class="hotspot-badge" cx="78" cy="224" r="14" />
+                  <text class="hotspot-num" x="78" y="224">9</text>
+                </g>
+
+                <g class="hotspot-group" data-part="int-preface" tabindex="0" role="button" aria-label="10. 序跋與導論" onclick="selectAnatomyPart('int-preface')" onkeydown="handleSvgKey(event, 'int-preface')">
+                  <rect class="hotspot-region" x="304" y="70" width="84" height="62" rx="2" />
+                  <circle class="hotspot-badge" cx="304" cy="68" r="14" />
+                  <text class="hotspot-num" x="304" y="68">10</text>
+                </g>
+
+                <g class="hotspot-group" data-part="int-toc" tabindex="0" role="button" aria-label="11. 目次（目錄）" onclick="selectAnatomyPart('int-toc')" onkeydown="handleSvgKey(event, 'int-toc')">
+                  <rect class="hotspot-region" x="398" y="70" width="86" height="62" rx="2" />
+                  <circle class="hotspot-badge" cx="486" cy="68" r="14" />
+                  <text class="hotspot-num" x="486" y="68">11</text>
+                </g>
+
+                <g class="hotspot-group" data-part="int-body" tabindex="0" role="button" aria-label="12. 正文與圖表插圖" onclick="selectAnatomyPart('int-body')" onkeydown="handleSvgKey(event, 'int-body')">
+                  <rect class="hotspot-region" x="304" y="146" width="180" height="106" rx="2" />
+                  <circle class="hotspot-badge" cx="486" cy="182" r="14" />
+                  <text class="hotspot-num" x="486" y="182">12</text>
+                </g>
+
+                <g class="hotspot-group" data-part="int-index" tabindex="0" role="button" aria-label="13. 附註、參考書目與索引" onclick="selectAnatomyPart('int-index')" onkeydown="handleSvgKey(event, 'int-index')">
+                  <rect class="hotspot-region" x="304" y="264" width="180" height="46" rx="2" />
+                  <circle class="hotspot-badge" cx="486" cy="288" r="14" />
+                  <text class="hotspot-num" x="486" y="288">13</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="anatomy-sidebar">
+            <div class="anatomy-detail" id="anatomy-detail-card" aria-live="polite">
+              <div class="btn-row" style="justify-content: space-between;">
+                <span class="mono-code" id="part-code-label">PART 01 · EXTERIOR</span>
+                <span class="tag-square" id="part-role-tag">實體檢視線索</span>
+              </div>
+              <h3 id="part-title" style="margin: 0; font-family: var(--font-headline); font-size: 1.375rem;">封面（書面）</h3>
+              <p id="part-function" class="prose" style="font-size: 0.96875rem;"></p>
+              <div style="border-top: var(--rule-linen); padding-top: var(--space-sm); display: grid; gap: var(--space-xs);">
+                <span class="label-zh">圖書館與讀者使用提醒</span>
+                <p id="part-tip" class="muted-note"></p>
+              </div>
+            </div>
+
+            <div>
+              <div class="label-zh" style="margin-bottom: var(--space-xs);">快速切換目前視角部位</div>
+              <div class="anatomy-part-list" id="anatomy-part-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2: Evolution of Books -->
+      <section id="evolution" class="chapter-section" aria-labelledby="evolution-heading">
+        <div class="section-header">
+          <span class="mono-code">CHAPTER 02 · EVOLUTION OF WRITING &amp; BOOKS</span>
+          <h2 id="evolution-heading" class="section-title">在紙張與印刷術普及前，人類試過結繩、龜甲、竹簡與羊皮</h2>
+          <p class="prose">
+            書籍不是一開始就長成今天的樣子。為了把記憶留給未來、把知識帶給遠方的人，人類走過「古老記事 → 發明文字 → 尋找合適載體 → 印刷術普及 → 現代製書工藝 → 多元數位進化」六個關鍵階段。每當舊載體遇到瓶頸，新的創意就應運而生。
+          </p>
+        </div>
+
+        <div class="timeline-rail" id="timeline-rail" role="tablist" aria-label="書籍演變六個階段"></div>
+
+        <div class="evolution-stage" role="tabpanel" aria-live="polite">
+          <div class="evolution-visual" id="evolution-svg-box"></div>
+          <div class="evolution-content">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="mono-code" id="evo-code">STAGE 01 / 06</span>
+              <span class="tag-square" id="evo-material-tag">天然繩索與岩壁</span>
+            </div>
+            <h3 id="evo-title" style="margin: 0; font-family: var(--font-headline); font-size: 1.5rem;"></h3>
+            <p id="evo-desc" class="prose" style="font-size: 0.96875rem;"></p>
+            <div class="washi-card" style="padding: var(--space-sm) var(--space-md); background-color: var(--background);">
+              <span class="label-zh">載體突破與限制</span>
+              <p id="evo-breakthrough" class="muted-note"></p>
+            </div>
+
+            <div class="meter-list" aria-label="載體特性指標">
+              <div class="meter-row">
+                <span>攜帶與收納</span>
+                <div class="meter-track"><div class="meter-fill" id="meter-portability" style="width: 20%;"></div></div>
+                <span class="meter-val" id="val-portability">20%</span>
+              </div>
+              <div class="meter-row">
+                <span>複製與傳播</span>
+                <div class="meter-track"><div class="meter-fill is-accent" id="meter-replication" style="width: 15%;"></div></div>
+                <span class="meter-val" id="val-replication">15%</span>
+              </div>
+              <div class="meter-row">
+                <span>保存與普及</span>
+                <div class="meter-track"><div class="meter-fill" id="meter-access" style="width: 25%;"></div></div>
+                <span class="meter-val" id="val-access">25%</span>
+              </div>
+            </div>
+
+            <div class="btn-row" style="justify-content: space-between;">
+              <button type="button" class="btn" id="evo-prev-btn" onclick="stepEvolution(-1)">
+                <i data-lucide="chevron-left" aria-hidden="true"></i> 上一個階段
+              </button>
+              <button type="button" class="btn btn-primary" id="evo-next-btn" onclick="stepEvolution(1)">
+                下一個階段 <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="kiln-table" aria-label="書寫載體演變比較總表">
+            <thead>
+              <tr>
+                <th scope="col">演變階段</th>
+                <th scope="col">代表載體 / 技術</th>
+                <th scope="col">製作與書寫特色</th>
+                <th scope="col">為何走向下一步？</th>
+              </tr>
+            </thead>
+            <tbody id="evolution-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Diverse Collections & Classification -->
+      <section id="collections" class="chapter-section" aria-labelledby="collections-heading">
+        <div class="section-header">
+          <span class="mono-code">CHAPTER 03 · DIVERSE COLLECTIONS &amp; CLASSIFICATION</span>
+          <h2 id="collections-heading" class="section-title">走進圖書館，紙本之外還有更多載體，並由分類法為每份知識定位</h2>
+          <p class="prose">
+            隨着載體不斷進化，今日的公共圖書館與學校圖書館已不再只有傳統紙本書，而是依不同讀者的年齡、感官需求與查詢情境，典藏了多元型態的館藏資源。同時，為了讓成千上萬筆館藏能被精準找到，圖書館會透過分類法賦予每一筆資料專屬的座標。
+          </p>
+        </div>
+
+        <div class="btn-row" role="toolbar" aria-label="多元館藏型態篩選">
+          <button type="button" class="btn" id="col-all" aria-pressed="true" onclick="filterCollections('all')">全部館藏型態（5 類）</button>
+          <button type="button" class="btn" id="col-visual" aria-pressed="false" onclick="filterCollections('visual')">紙本與視覺閱讀</button>
+          <button type="button" class="btn" id="col-audio" aria-pressed="false" onclick="filterCollections('audio')">聽覺與多感官共融</button>
+          <button type="button" class="btn" id="col-digital" aria-pressed="false" onclick="filterCollections('digital')">即時檢索與數位遠距</button>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="collection-grid" id="collection-grid"></div>
+        </div>
+
+        <div class="classifier-box">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="mono-code">LIBRARY ORGANIZATION · 中文圖書分類法 &amp; 主題分析</span>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.375rem;">每本書如何找到書架上的家？認識十大分類與主題線索</h3>
+            <p class="muted-note">
+              臺灣大多數公共與學校圖書館採用《中文圖書分類法》（分為 000–900 十大類），西文書則常使用杜威十進分類法（DDC）。點選任一大類，或試看館員如何檢視書本結構來決定分類號。
+            </p>
+          </div>
+
+          <div class="ddc-strip" id="ddc-strip" role="group" aria-label="中文圖書分類法十大類"></div>
+
+          <div class="ddc-detail" id="ddc-detail" aria-live="polite">
+            <div class="btn-row" style="justify-content: space-between;">
+              <strong id="ddc-selected-title" style="font-family: var(--font-headline); font-size: 1.15rem;"></strong>
+              <span class="mono-code" id="ddc-selected-code">CLASS 000</span>
+            </div>
+            <p id="ddc-selected-desc" class="muted-note" style="color: var(--on-surface);"></p>
+          </div>
+
+          <div class="case-lab">
+            <div style="display: grid; gap: var(--space-sm);">
+              <span class="label-zh">館員分類小練習：選一本書看它如何歸架</span>
+              <div class="case-list" id="case-list"></div>
+            </div>
+            <div class="case-result" id="case-result" aria-live="polite">
+              <div class="call-number-badge">
+                <span>建議類號</span>
+                <strong id="case-class-num">436</strong>
+                <span id="case-class-name">森林・應用科學類</span>
+              </div>
+              <h4 id="case-book-title" style="margin: 0; font-family: var(--font-headline); font-size: 1.2rem;"></h4>
+              <p id="case-clues" class="muted-note" style="color: var(--on-surface);"></p>
+              <div style="border-top: var(--rule-linen); padding-top: var(--space-xs);">
+                <span class="label-zh">背後的分類原則</span>
+                <p id="case-principle" class="muted-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Book Care Attitude & Practice -->
+      <section id="care" class="chapter-section" aria-labelledby="care-heading">
+        <div class="section-header">
+          <span class="mono-code">CHAPTER 04 · ATTITUDE &amp; PRACTICE</span>
+          <h2 id="care-heading" class="section-title">一本書跨越千年與眾多雙手來到面前，愛書是對下一位讀者的溫柔</h2>
+          <p class="prose">
+            圖書資訊利用教育的終點，不只是認識書的構造與歷史，更是將「珍惜圖書、喜愛閱讀」轉化為日常行動。圖書館的每一冊書都是公共財產，當我們知道書背、書角與紙張如何承受壓力，就能在細節裡讓書本陪更多讀者走得更遠。
+          </p>
+        </div>
+
+        <div class="care-layout">
+          <!-- Interactive Scenario Diagnostic -->
+          <div class="scenario-box">
+            <div class="btn-row" style="justify-content: space-between;">
+              <div>
+                <span class="mono-code">SCENARIO CHECK · 愛書護書情境診斷</span>
+                <h3 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.25rem;">遇見這些閱讀日常，你會怎麼做？</h3>
+              </div>
+              <span class="tag-square" id="scenario-score-badge">已探索 0 / 5 題</span>
+            </div>
+
+            <div class="scenario-tabs" id="scenario-tabs" role="tablist" aria-label="情境題目切換"></div>
+
+            <div id="scenario-body" style="display: grid; gap: var(--space-md);">
+              <p id="scenario-prompt" class="prose" style="font-weight: 500;"></p>
+              <div class="choice-list" id="scenario-choices"></div>
+              <div class="feedback-panel" id="scenario-feedback" aria-live="polite" style="display: none;">
+                <strong id="feedback-verdict"></strong>
+                <p id="feedback-explain" style="margin: 0;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Pledge Checklist -->
+          <div class="pledge-box">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="mono-code">ACTION PLEDGE · 我的愛書實踐檢核表</span>
+              <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">從今天起可以落實的 6 件護書小事</h3>
+              <p class="muted-note" id="pledge-progress-text">尚未勾選行動項目 — 點選下方任一條開始記錄你的護書實踐。</p>
+            </div>
+
+            <ul class="pledge-list" id="pledge-list"></ul>
+
+            <div class="btn-row" style="justify-content: space-between;">
+              <button type="button" class="btn" id="reset-pledge-btn" onclick="handleResetPledges(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i> <span class="btn-label">重設檢核</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="export-pledge-btn" onclick="exportPledgeNote()">
+                <i data-lucide="book-open" aria-hidden="true"></i> 匯出護書備忘
+              </button>
+            </div>
+            <div class="inline-status" id="pledge-status-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <span class="mono-code">REFERENCES &amp; GROUNDING</span>
+      <p class="muted-note">本網站內容整理並改寫自以下圖書資訊教育與圖書館編目教學資料，供圖書館讀者與一般民眾學習參考：</p>
+      <ul class="sources-list">
+        <li>教育部增置國小圖書教師輔導與教育訓練計畫、圖書資訊利用教育教學綱要及教學設計小組：〈圖 2-1-2 瞭解書籍的演變與發展〉教案與課程簡報（含學習目標、教學流程與書寫載體演變脈絡）。</li>
+        <li>國家教育研究院〈圖書結構〉詞條、學習吧！〈書的結構〉教學單元、國立公共資訊圖書館〈解密圖書 DNA〉與兒童版教案內容。</li>
+        <li>國家圖書館《中文圖書分類法》（2007 年版類表編修訂一版）與主題編目講義（實體檢視與內容檢視工作程序、圖書分類基本原則、多論題分類與取內型捨外型原則、杜威十進分類法 DDC 取號原則）。</li>
+        <li>延伸閱讀繪本與出版科普：《記事情》（余麗瓊）、《書的手藝人》（伊勢英子）、《東西這樣做》（奧德李奇‧魯齊卡）。</li>
+      </ul>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Data: Book Anatomy (13 parts: 7 exterior, 6 interior)
+    const ANATOMY_PARTS = [
+      {
+        id: `ext-cover`,
+        view: `exterior`,
+        num: 1,
+        code: `PART 01 · EXTERIOR`,
+        title: `封面（書面）`,
+        roleTag: `實體檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `書本最外層的門面，多以較厚紙板或卡紙製作，用來保護內部書頁，並呈現主要題名、作者、譯者與出版社等第一眼辨識資訊。`,
+        tip: `讀者在書海挑選書籍、館員進行實體檢視時，封面往往提供最初步的主題印象；但正式編目仍需以書內「書名頁」為準。`
+      },
+      {
+        id: `ext-jacket`,
+        view: `exterior`,
+        num: 2,
+        code: `PART 02 · EXTERIOR`,
+        title: `書衣（護封）與書腰`,
+        roleTag: `實體檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: true,
+        fn: `包覆在精裝書或平裝書封面之外的可拆式紙套，能防塵防磨，折口處（勒口）常印有作者簡介、內容摘要或相關推薦書目。`,
+        tip: `閱讀時可先妥善取下書衣放於桌面，或請留意勿將書衣折口揉皺；許多圖書館為便於保存與保護，會在書衣外再包一層透明書套。`
+      },
+      {
+        id: `ext-spine`,
+        view: `exterior`,
+        num: 3,
+        code: `PART 03 · EXTERIOR`,
+        title: `書背（書脊）與索書號`,
+        roleTag: `上架定位關鍵`,
+        isCatalogClue: true,
+        isCareFragile: true,
+        fn: `連接封面與封底、固定所有書頁的脊椎部位，印有書名、作者與出版社。圖書直立插架時，書背是唯一朝外的面。`,
+        tip: `圖書館會在書背下方貼上「索書號（分類號＋作者號）」標籤。取書時請輕推左右兩側鄰書後捏住書背中央抽出，切勿只扣住書背最上端猛拉。`
+      },
+      {
+        id: `ext-foreedge`,
+        view: `exterior`,
+        num: 4,
+        code: `PART 04 · EXTERIOR`,
+        title: `書口（天頭、地腳、前口）`,
+        roleTag: `保護與翻閱處`,
+        isCatalogClue: false,
+        isCareFragile: true,
+        fn: `書頁裁切後露出的三個側面邊緣：上方稱「天頭」、下方稱「地腳」、右側翻開處稱「前口」，常作為書本立放與翻頁接觸位置。`,
+        tip: `翻頁時請輕捏前口外緣；若用濕手、沾有食物油脂的手翻閱，或長期以原子筆夾在書口中，容易讓書頁邊緣泛黃、發霉或變形。`
+      },
+      {
+        id: `ext-corner`,
+        view: `exterior`,
+        num: 5,
+        code: `PART 05 · EXTERIOR`,
+        title: `書角與書帽`,
+        roleTag: `最易碰撞受損`,
+        isCatalogClue: false,
+        isCareFragile: true,
+        fn: `書角指封面與封底的四個直角；書帽指書背上下兩端包覆裝訂線的頂緣。這兩處在搬運、借還與背包攜帶時最常承受撞擊。`,
+        tip: `放置書籍到書包時，請讓書背朝下或平放，避免書角受壓折損；從書架取書也請避開書帽，以免撕裂書背上緣。`
+      },
+      {
+        id: `ext-back`,
+        view: `exterior`,
+        num: 6,
+        code: `PART 06 · EXTERIOR`,
+        title: `封底`,
+        roleTag: `實體檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `位於書本最末端的硬殼或紙板面，與封面共同夾護書心，背面常印有書籍內容提要、定價、出版社資訊與 ISBN 國際標準書號條碼。`,
+        tip: `在圖書館自助借還機或流通櫃檯，常會掃描封底或內頁的條碼；閱讀時請勿將書本長期反摺使封面與封底背靠背。`
+      },
+      {
+        id: `ext-endpaper`,
+        view: `exterior`,
+        num: 7,
+        code: `PART 07 · EXTERIOR`,
+        title: `蝴蝶頁（襯頁）`,
+        roleTag: `裝幀結構緩衝`,
+        isCatalogClue: false,
+        isCareFragile: true,
+        fn: `對折後一半黏貼於硬殼封面內側、另一半連接書心的強化紙張，在精裝書中扮演「關節」角色，分散開闔拉力。`,
+        tip: `精裝書剛開啟時，請勿一次用力壓到底，可先分段輕輕攤開，避免蝴蝶頁沿著書槽撕裂脫膠。`
+      },
+      {
+        id: `int-titlepage`,
+        view: `interior`,
+        num: 8,
+        code: `PART 08 · INTERIOR`,
+        title: `書名頁（扉頁）`,
+        roleTag: `實體與編目核心`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `翻開蝴蝶頁後的正式頁面，通常完整登載正題名、副題名、作者、譯者與出版者名稱，比封面資訊更完整且具有權威性。`,
+        tip: `圖書館編目員確認書名與作者時，一律以書名頁（而非容易簡寫的封面或書背）作為最主要的著錄依據。`
+      },
+      {
+        id: `int-copyright`,
+        view: `interior`,
+        num: 9,
+        code: `PART 09 · INTERIOR`,
+        title: `版權頁`,
+        roleTag: `出版與版本識別`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `如同圖書的「身分證」，載明出版年月、版次印次、著作權人、發行所、定價與 ISBN／CIP（預行編目）資料。`,
+        tip: `撰寫報告需要引用文獻，或想知道手上的資料是不是最新修訂版時，版權頁是最準確的查證處。`
+      },
+      {
+        id: `int-preface`,
+        view: `interior`,
+        num: 10,
+        code: `PART 10 · INTERIOR`,
+        title: `序跋與導論`,
+        roleTag: `內容檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `「序」與「前言／導論」置於正文前，交代作者的寫作意旨、研究方法與讀者適用範圍；「跋」則置於書末補充成書過程與感言。`,
+        tip: `不知道這本書適不適合自己讀？先花兩分鐘讀完序與導論，就能快速抓到作者的核心觀點與知識深淺。`
+      },
+      {
+        id: `int-toc`,
+        view: `interior`,
+        num: 11,
+        code: `PART 11 · INTERIOR`,
+        title: `目次（目錄）`,
+        roleTag: `內容檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `依序列出全書的篇章名、大小標題與對應頁碼，就像整本書的地圖，讓讀者直接跳到想查詢的主題章節。`,
+        tip: `圖書館員進行主題分析時，目次能瞬間呈現各主題所佔的篇幅比例，協助判斷多論題書籍的分類歸屬。`
+      },
+      {
+        id: `int-body`,
+        view: `interior`,
+        num: 12,
+        code: `PART 12 · INTERIOR`,
+        title: `正文、標題與圖表插圖`,
+        roleTag: `內容檢視線索`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `全書最核心的論述與故事主體，搭配章節標題、表格與插圖輔助理解抽象概念，有時亦包含重點摘要或案例說明。`,
+        tip: `借閱館藏時，請以便利貼標註重點或用筆記本抄錄，切勿直接在正文頁面上劃線、摺角或塗寫。`
+      },
+      {
+        id: `int-index`,
+        view: `interior`,
+        num: 13,
+        code: `PART 13 · INTERIOR`,
+        title: `附註、參考書目與索引`,
+        roleTag: `檢索與延伸閱讀`,
+        isCatalogClue: true,
+        isCareFragile: false,
+        fn: `「附註」補充解釋出處；「參考書目」列出作者引用的文獻清單；「索引」則依筆畫或字母排列關鍵詞與出現頁碼。`,
+        tip: `想找特定人名、專有名詞或後續延伸書籍時，直接翻到書末索引與參考書目，往往比從頭翻找省下一半以上時間。`
+      }
+    ];
+
+    // Data: 6 Evolution Stages (from L2-1-2.pptx)
+    const EVOLUTION_STAGES = [
+      {
+        id: `knot`,
+        era: `STAGE 01`,
+        name: `古老記事方法`,
+        materialTag: `結繩・岩壁刻畫`,
+        title: `結繩記事與圖畫刻痕：沒有文字前的記憶工具`,
+        desc: `在文字尚未發明之前，古人為了記錄打獵數量、重要祭典或部落大事，會利用「結繩記事」（大事打大結、小事打小結），或在洞穴岩壁、石塊與木頭上刻畫簡單的圖形符號。`,
+        breakthrough: `能提醒「發生過某件事」，但繩結本身無法說出細節與故事，若記錄者遺忘或離開，別人就很難讀懂其中的確切含義。`,
+        portability: 20,
+        replication: 10,
+        access: 15,
+        tableMedium: `繩結、岩畫、木刻`,
+        tableFeature: `依賴口傳記憶與象徵圖形`,
+        tableNext: `細節易失傳，催生標準化「文字」`
+      },
+      {
+        id: `script`,
+        era: `STAGE 02`,
+        name: `文字的發明`,
+        materialTag: `象形・漢字演進`,
+        title: `從倉頡造字傳說到漢字演進：語言終於能被固定下來`,
+        desc: `為了讓訊息不因時間與距離而失真，人類觀察日月山川與萬物形貌，創造出約定成俗的文字符號（如象形文字與早期漢字）。文字讓聲音與思想第一次能離開大腦，被客觀地保存與傳遞。`,
+        breakthrough: `有了文字，人類開始能精確記錄歷史、法律與詩歌；但接下來面臨的新問題是：「這麼多字，該刻在或寫在什麼材料上才好？」`,
+        portability: 30,
+        replication: 20,
+        access: 25,
+        tableMedium: `象形文字符號系統`,
+        tableFeature: `以約定符號記錄語言與詞彙`,
+        tableNext: `需要耐久且易書寫的「物質載體」`
+      },
+      {
+        id: `early-media`,
+        era: `STAGE 03`,
+        name: `尋找記事載體`,
+        materialTag: `甲骨・青銅・竹簡・縑帛`,
+        title: `龜甲獸骨、竹簡木牘與縑帛：書本原型的艱辛實驗`,
+        desc: `人們不斷測試身邊的材料：商代將占卜紀錄刻在龜甲與獸骨（甲骨文）或鑄在青銅器上；春秋戰國至漢代改用削平編聯的「竹簡與木牘」（如成語「學富五車」形容簡冊極為沉重），也曾用輕軟的絲織品「縑帛」書寫。`,
+        breakthrough: `竹簡雖容易取得卻笨重難搬運，縑帛輕便但價格高昂、只有貴族用得起。人類迫切需要一種「既輕便又平價」的新載體。`,
+        portability: 42,
+        replication: 28,
+        access: 32,
+        tableMedium: `甲骨、青銅、竹簡、縑帛`,
+        tableFeature: `刀刻或毛筆書寫，簡冊以繩編聯成卷`,
+        tableNext: `竹簡太重、縑帛太貴，亟需平價替代品`
+      },
+      {
+        id: `paper-parchment`,
+        era: `STAGE 04`,
+        name: `造紙與羊皮書`,
+        materialTag: `蔡倫造紙・西方羊皮紙`,
+        title: `東漢蔡倫改良造紙術，與西方摺頁裝訂的羊皮紙書冊`,
+        desc: `東漢蔡倫總結前人經驗，利用樹皮、麻頭、破布與舊漁網改良造紙技術，製出輕薄平滑、成本低廉且便於書寫的紙張；同時期的西方與地中海世界，則從莎草紙卷軸演進至以羊皮紙（Parchment）對折縫合的「冊子（Codex）」，奠定現代書頁翻閱的形式。`,
+        breakthrough: `載體問題獲得突破，書變得輕巧好翻閱；但若全靠人工一本本抄寫，錯字難免且數量有限，書籍仍是少數人的珍藏。`,
+        portability: 78,
+        replication: 38,
+        access: 52,
+        tableMedium: `植物纖維紙張、羊皮紙冊`,
+        tableFeature: `輕便耐摺疊，確立對折翻頁的書冊形式`,
+        tableNext: `手工抄寫速度太慢，亟需大量複製技術`
+      },
+      {
+        id: `printing`,
+        era: `STAGE 05`,
+        name: `印刷術的誕生`,
+        materialTag: `雕版印刷・活字印刷`,
+        title: `從雕版到活字印刷：讓知識走進民間的複製革命`,
+        desc: `唐宋時期發展出將整頁文字反刻於木板上的「雕版印刷」，北宋畢昇進一步發明可重複拆組使用的「活字印刷」（西方古騰堡亦發展出金屬活字印刷機），大幅縮短印製時間與製書成本。`,
+        breakthrough: `書籍不再只屬於王公貴族，平民百姓也能擁有並閱讀典籍，公共圖書館與教育普及也隨之加速。`,
+        portability: 86,
+        replication: 82,
+        access: 80,
+        tableMedium: `木刻雕版、泥／木／金屬活字`,
+        tableFeature: `字模可重複排版印刷，產量倍增`,
+        tableNext: `工業化與精密設計帶動現代大量出版`
+      },
+      {
+        id: `modern-evolving`,
+        era: `STAGE 06`,
+        name: `現代製書與進化`,
+        materialTag: `現代出版・數位與多元載體`,
+        title: `職人分工的現代紙本書，以及不斷進化的多元閱讀媒介`,
+        desc: `現代一本書從作者寫作、編輯校對、插畫排版、彩色印刷到摺頁裝訂，需經多道精密工序（如《書的手藝人》、《東西這樣做》所呈現的製書工藝）。今日的「書」更持續進化出電子書、有聲書、點字書與立體互動書，突破紙張的邊界。`,
+        breakthrough: `無論載體是紙張或螢幕，書籍始終承載著整理知識、啟發思考與跨越時空對話的使命，值得我們細心閱讀與愛惜。`,
+        portability: 98,
+        replication: 98,
+        access: 96,
+        tableMedium: `精裝／平裝紙本書、電子書、有聲書`,
+        tableFeature: `工業精裝裝訂結合數位全文檢索與多感官呈現`,
+        tableNext: `紙電並存，依照閱讀需求選擇最適載體`
+      }
+    ];
+
+    // Data: Diverse Library Collections
+    const COLLECTION_TYPES = [
+      {
+        id: `col-print`,
+        category: `visual`,
+        code: `TYPE 01 · PRINT BOOKS`,
+        title: `一般圖書與兒童繪本`,
+        summary: `包含精裝書、平裝書、繪本、漫畫與各學科專著，是圖書館最基礎也最豐富的實體館藏。`,
+        audience: `適合深度沉浸閱讀、親子共讀與做筆記對照`,
+        careTip: `注意書背索書號位置並使用書籤，不反摺書脊。`
+      },
+      {
+        id: `col-periodicals`,
+        category: `visual`,
+        code: `TYPE 02 · SERIALS`,
+        title: `期刊雜誌與報紙`,
+        summary: `定期連續出版的刊物，能比圖書更快反映最新研究趨勢、社會脈動、藝文評論與生活新知。`,
+        audience: `適合追蹤最新時事、專題研究或輕鬆瀏覽`,
+        careTip: `現期期刊多限館內閱覽，讀完請歸回原展示架位，勿剪裁內頁。`
+      },
+      {
+        id: `col-av`,
+        category: `audio`,
+        code: `TYPE 03 · AUDIOVISUAL`,
+        title: `視聽資料與有聲書`,
+        summary: `涵蓋紀實影片、經典電影光碟（DVD／藍光）、音樂 CD 與朗讀有聲書，以聲音與影像說故事。`,
+        audience: `適合通勤聆聽、視力疲勞時閱讀或語言學習`,
+        careTip: `拿取光碟片請握住外緣與中心圓孔，避免指紋或刮傷讀取面。`
+      },
+      {
+        id: `col-ebooks`,
+        category: `digital`,
+        code: `TYPE 04 · DIGITAL`,
+        title: `電子書與線上資料庫`,
+        summary: `透過圖書館借閱證即可在電腦、平板或手機借閱，支援字體放大、全文關鍵字檢索與夜間閱讀模式。`,
+        audience: `適合遠距借閱、即時查考資料與旅行隨身攜帶`,
+        careTip: `到期系統會自動歸還，也可提早點選「提早歸還」釋出複本給下一位讀者。`
+      },
+      {
+        id: `col-accessible`,
+        category: `audio`,
+        code: `TYPE 05 · SPECIAL & INCLUSIVE`,
+        title: `無障礙共融與特殊型態圖書`,
+        summary: `包括點字書、中點對照的雙視圖書、大字體書、幼兒防水布書與立體翻翻書，確保每位讀者都能親近閱讀。`,
+        audience: `適合視障朋友、樂齡長輩與學齡前幼兒多感官探索`,
+        careTip: `點字凸點與立體書機關極為精密，切勿重壓書本或用力拉扯紙機關。`
+      }
+    ];
+
+    // Data: Chinese Classification Scheme (000-900)
+    const CCS_CLASSES = [
+      { code: `000`, name: `總類`, desc: `涵蓋跨學科的百科全書、圖書學、目錄學、博物館學與圖書館學。例如介紹「如何分類圖書」或「世界大百科全書」都在這裡。` },
+      { code: `100`, name: `哲學類`, desc: `包含中西哲學思想、邏輯學、心理學、倫理學與人生哲學，探討思考方式與價值觀。` },
+      { code: `200`, name: `宗教類`, desc: `各類宗教經典、宗教史、神話學與民俗信仰研究（例如佛學、基督教、民間信仰文化）。` },
+      { code: `300`, name: `科學類`, desc: `數學、天文、物理、化學、地球科學、生物學與電腦科學等基礎自然科學知識。` },
+      { code: `400`, name: `應用科學類`, desc: `把科學原理應用於生活與產業：醫學保健、家政烹飪、農業、林業、工程技術與商學管理皆屬此類。` },
+      { code: `500`, name: `社會科學類`, desc: `教育、統計、社會學、經濟、財政、政治與法律，探討人類群體制度與公共運作。` },
+      { code: `600`, name: `史地類（中國／臺灣）`, desc: `聚焦本國與臺灣的歷史發展、人物傳記、地方志與地理風土（600–699 專收中國與臺灣史地）。` },
+      { code: `700`, name: `世界史地類`, desc: `記錄亞洲、歐洲、美洲等世界各地的歷史變遷、區域地理與世界遊記傳記。` },
+      { code: `800`, name: `語言文學類`, desc: `語言學、辭典文法與各國文學作品（詩歌、散文、小說、劇本、兒童文學故事集）。` },
+      { code: `900`, name: `藝術類`, desc: `音樂、建築、雕塑、繪畫、書法、攝影、工藝設計以及旅遊休閒與表演藝術。` }
+    ];
+
+    // Data: Librarian Classification Cases (grounded in 主分_W4_W5中圖法_原理.pdf)
+    const CLASSIFICATION_CASES = [
+      {
+        id: `case-forestry`,
+        bookTitle: `《林業會計學》`,
+        shortHint: `同時出現「林業」與「會計學」`,
+        classNum: `436`,
+        className: `森林（應用科學類）`,
+        clues: `館員透過「題名」與「目次」發現，本書並非探討一般通用會計準則，而是專門為林業經營設計成本與帳務管理。`,
+        principle: `依《中文圖書分類法》「應用原則」與「分入最大用途的類」：當一項方法（會計學）被應用於特定學科（林業）時，歸入被應用的學科與對讀者最有用的類（436 森林／農業應用科學類），而非純會計學。`
+      },
+      {
+        id: `case-eduhistory`,
+        bookTitle: `《中國教育史論文集》`,
+        shortHint: `同時帶有「歷史」與「論文集」兩種形式`,
+        classNum: `520.92`,
+        className: `教育史（社會科學類）`,
+        clues: `檢查「書名頁」、「序言」與「目次」後，確定內容主體是教育史（複分號 09），而編制體裁為論文集（複分號 07）。`,
+        principle: `依通用複分表「取內型，捨外型」原則：內容觀點（哲學 01、教育 03、歷史 09）屬於「內型」；編制形式（論文集 07、辭典 04 等）屬於「外型」。兩者並存時取「歷史 09」而捨「論文集 07」，讓找教育史的讀者能在同一處找到這本書。`
+      },
+      {
+        id: `case-agchem`,
+        bookTitle: `《農業化學》`,
+        shortHint: `結合「農業」與「化學」兩種學科`,
+        classNum: `432`,
+        className: `農業化學・肥料（應用科學類）`,
+        clues: `檢視「導論」與「正文圖表」，內容著重於土壤養分、作物生長與肥料化學應用，服務農業生產與研究需求。`,
+        principle: `依「主題優先於形式」與「分入最切合內容的類」原則：不因為書名有「化學」就放入純理論的 340 化學類，而是分入最切合寫作意旨與用途的農業應用類。`
+      },
+      {
+        id: `case-craft`,
+        bookTitle: `《書的手藝人》`,
+        shortHint: `描寫做書職人與裝訂工藝的繪本`,
+        classNum: `011 / 861`,
+        className: `圖書學（總類）或文學繪本（依館藏政策）`,
+        clues: `實體檢視「封面插圖」與「故事正文」：若著重圖書製作工藝與印刷知識科普，可歸入 011（圖書學）／ 477（印刷工業）；若為兒童繪本館藏，公共圖書館亦常依讀者「最大用途」置於兒童繪本區方便親子共讀。`,
+        principle: `依「圖書館類型與讀者需要」原則：同一本書在不同性質的圖書館，會根據讀者的最大用途選擇最合適的館藏位置。`
+      }
+    ];
+
+    // Data: 5 Daily Book Care Scenarios
+    const CARE_SCENARIOS = [
+      {
+        id: `sc-bookmark`,
+        prompt: `讀到一半需要起身離開，手邊剛好沒有帶著書籤，你會怎麼記住目前讀到的頁數？`,
+        choices: [
+          { text: `把書角輕輕折一個小三角形，很快就能打開。`, correct: false, explain: `折角會在紙張纖維留下永久折痕，反覆對折幾次後，該處書角很容易脆裂脫落。建議隨手用一張乾淨的紙條、名片或發票替代書籤。` },
+          { text: `將整本書「倒扣」在桌面上攤開，維持在剛剛的頁面。`, correct: false, explain: `倒扣攤平會讓「書背」與膠裝線承受反向拉力，很快就會開膠或斷裂。即使暫離幾分鐘，也建議夾張乾淨紙條後輕輕闔上。` },
+          { text: `夾入一張乾淨的便條紙或小紙片，再輕輕闔上書本。`, correct: true, explain: `完全正確！使用薄紙片或書籤夾入書頁並闔上書本，既能準確標記位置，也不會對書角或書背造成任何物理傷害。` }
+        ]
+      },
+      {
+        id: `sc-shelf`,
+        prompt: `在圖書館書架上看到想借的書被夾得很緊，準備抽出來時，哪個動作最安全？`,
+        choices: [
+          { text: `用一根手指勾住書背最上端（書帽）往外拉出來。`, correct: false, explain: `書背最上端（書帽）是裝幀最脆弱的受力點之一，長期拉扯會把書背頂端撕破、讓書殼與書心分離。` },
+          { text: `先將左右兩旁的書輕輕往內推一點留出空間，再捏住書背中央平穩抽出。`, correct: true, explain: `很棒的習慣！先騰出空間減少摩擦，再握住書背中央抽出，能完整保護書帽與相鄰書籍的書衣。` },
+          { text: `抓緊隔壁兩本書往兩邊硬撐，再把目標書強行拔出。`, correct: false, explain: `強行撐擠容易磨損隔壁書籍的封面與書角。先輕推鄰書微調空隙是最溫柔的做法。` }
+        ]
+      },
+      {
+        id: `sc-repair`,
+        prompt: `借回家的書在翻閱時突然有一頁鬆脫掉下來，應該怎麼處理比較妥當？`,
+        choices: [
+          { text: `立刻拿家裡的透明膠帶或雙面膠把那頁黏回書背裡。`, correct: false, explain: `一般文具透明膠帶含有酸性物質，時間久了會滲膠變黃、脆化並腐蝕紙張，反而讓圖書館修補人員更難搶救。` },
+          { text: `先把鬆脫的書頁夾回原頁碼處，還書時主動交給圖書館員並說明頁碼。`, correct: true, explain: `太棒了！圖書館有專用的無酸修補膠帶與裝訂材料，由館員專業修復能讓書本再多保存好幾年。` },
+          { text: `假裝沒看到，把脫落的紙張另外抽掉不還回去。`, correct: false, explain: `缺頁會讓下一位讀者在閱讀或查考資料時遇到斷裂。主動告知館員，館方並不會責怪正常翻閱下的自然老化脫頁。` }
+        ]
+      },
+      {
+        id: `sc-reading`,
+        prompt: `拿到一本厚實的精裝工具書想要抄寫重點，怎麼擺放最不會傷書？`,
+        choices: [
+          { text: `用力把書壓平在桌上，甚至把手肘壓在書背上固定。`, correct: false, explain: `過度壓平或重壓書背會讓「蝴蝶頁」與縫線斷裂，導致整本書散架。` },
+          { text: `利用桌面或書架支撐書身微仰打開，用輕巧鎮紙或單手輕扶書緣，筆記寫在自己的本子上。`, correct: true, explain: `正確！保留書背自然的弧度，並把重點抄寫在個人筆記本或電子筆記中，既能保護書籍結構，也能讓下一位讀者享有乾淨的頁面。` },
+          { text: `用螢光筆直接在書上劃出關鍵句，方便以後再來借時複習。`, correct: false, explain: `在公共圖書上畫記或註解會干擾下一位讀者的閱讀視野，也屬於圖書損壞行為喔。` }
+        ]
+      },
+      {
+        id: `sc-environment`,
+        prompt: `週末帶借來的書去咖啡廳閱讀，或剛洗完手準備翻書時，應該注意什麼？`,
+        choices: [
+          { text: `把飲料放在書頁旁邊，邊喝邊翻書比較愜意。`, correct: false, explain: `飲料水珠、食物碎屑或油脂一旦沾上書頁，不僅難以清除，還會吸引書蟲與黴菌滋生，縮短圖書壽命。` },
+          { text: `確認雙手乾燥潔淨再翻頁，並將水杯置於離開書籍的安全距離外。`, correct: true, explain: `細心又體貼的做法！保持乾燥與清潔能遠離發霉、起皺與污漬，讓書頁常保清爽。` },
+          { text: `為了快速翻頁，先用手指沾一點點水或口水再翻。`, correct: false, explain: `水分與唾液會弄濕紙張纖維並留下衛生疑慮。捏住「前口」邊緣輕輕撥動書頁就能順暢翻頁。` }
+        ]
+      }
+    ];
+
+    // Data: 6 Daily Care Pledges
+    const PLEDGE_ITEMS = [
+      { id: `p-bookmark`, label: `使用書籤或乾淨紙條標記頁數，絕不折書角或把書倒扣桌面。` },
+      { id: `p-spine`, label: `拿書先輕推鄰書再握住書背中央抽出，不硬拉書背上緣（書帽）。` },
+      { id: `p-clean`, label: `不在圖書館書籍上劃線、塗鴉或夾入厚重筆桿，筆記寫在自己的本子上。` },
+      { id: `p-dry`, label: `保持雙手乾燥潔淨才翻閱，閱讀時與食物及飲料保持安全距離。` },
+      { id: `p-repair`, label: `發現書頁鬆脫或破損時不自行貼一般膠帶，還書時主動請館員專業修補。` },
+      { id: `p-return`, label: `愛惜每一種載體（紙本、光碟、立體書與電子書），並於期限內準時歸還。` }
+    ];
+
+    // App State
+    let appState = {
+      anatomyView: `exterior`,
+      clueFilter: `all`,
+      selectedPartId: `ext-cover`,
+      evolutionIndex: 0,
+      collectionFilter: `all`,
+      selectedDdcCode: `000`,
+      selectedCaseId: `case-forestry`,
+      currentScenarioIdx: 0,
+      scenarioAnswers: {},
+      checkedPledges: []
+    };
+
+    // Safe persistence helper
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            evolutionIndex: appState.evolutionIndex,
+            scenarioAnswers: appState.scenarioAnswers,
+            checkedPledges: appState.checkedPledges
+          });
+        }
+      } catch (err) {
+        // Silent fallback if outside host environment
+      }
+    }
+
+    // Chapter 1: Anatomy Functions
+    function setAnatomyView(view) {
+      appState.anatomyView = view;
+      const extBtn = document.getElementById(`view-exterior-btn`);
+      const intBtn = document.getElementById(`view-interior-btn`);
+      const svgExt = document.getElementById(`svg-exterior`);
+      const svgInt = document.getElementById(`svg-interior`);
+      const caption = document.getElementById(`anatomy-view-caption`);
+
+      if (extBtn) extBtn.setAttribute(`aria-pressed`, view === `exterior` ? `true` : `false`);
+      if (intBtn) intBtn.setAttribute(`aria-pressed`, view === `interior` ? `true` : `false`);
+      if (svgExt) svgExt.style.display = view === `exterior` ? `block` : `none`;
+      if (svgInt) svgInt.style.display = view === `interior` ? `block` : `none`;
+      if (caption) {
+        caption.textContent = view === `exterior`
+          ? `外部裝幀視圖 — 點選圖上編號或右側清單查看細節`
+          : `內部編排視圖 — 點選圖上編號或右側清單查看細節`;
+      }
+
+      const firstInView = ANATOMY_PARTS.find((p) => p.view === view);
+      if (firstInView) {
+        appState.selectedPartId = firstInView.id;
+      }
+      renderAnatomyParts();
+    }
+
+    function setClueFilter(filter) {
+      appState.clueFilter = filter;
+      const map = {
+        all: `clue-all-btn`,
+        catalog: `clue-catalog-btn`,
+        care: `clue-care-btn`
+      };
+      Object.keys(map).forEach((key) => {
+        const el = document.getElementById(map[key]);
+        if (el) el.setAttribute(`aria-pressed`, key === filter ? `true` : `false`);
+      });
+      renderAnatomyParts();
+    }
+
+    function selectAnatomyPart(partId) {
+      const target = ANATOMY_PARTS.find((p) => p.id === partId);
+      if (!target) return;
+      if (target.view !== appState.anatomyView) {
+        setAnatomyView(target.view);
+      }
+      appState.selectedPartId = partId;
+      renderAnatomyParts();
+    }
+
+    function handleSvgKey(evt, partId) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        selectAnatomyPart(partId);
+      }
+    }
+
+    function matchesClueFilter(part) {
+      if (appState.clueFilter === `catalog`) return part.isCatalogClue;
+      if (appState.clueFilter === `care`) return part.isCareFragile;
+      return true;
+    }
+
+    function renderAnatomyParts() {
+      const partsInView = ANATOMY_PARTS.filter((p) => p.view === appState.anatomyView);
+      const selected = ANATOMY_PARTS.find((p) => p.id === appState.selectedPartId) || partsInView[0];
+      if (!selected) return;
+
+      const codeEl = document.getElementById(`part-code-label`);
+      const roleEl = document.getElementById(`part-role-tag`);
+      const titleEl = document.getElementById(`part-title`);
+      const fnEl = document.getElementById(`part-function`);
+      const tipEl = document.getElementById(`part-tip`);
+
+      if (codeEl) codeEl.textContent = selected.code;
+      if (roleEl) roleEl.textContent = selected.roleTag;
+      if (titleEl) titleEl.textContent = `${selected.num}. ${selected.title}`;
+      if (fnEl) fnEl.textContent = selected.fn;
+      if (tipEl) tipEl.textContent = selected.tip;
+
+      // Update SVG hotspot states
+      const hotspots = document.querySelectorAll(`.hotspot-group`);
+      hotspots.forEach((node) => {
+        const pid = node.getAttribute(`data-part`);
+        const partObj = ANATOMY_PARTS.find((p) => p.id === pid);
+        node.classList.toggle(`is-active`, pid === selected.id);
+        node.classList.toggle(`is-dimmed`, partObj ? !matchesClueFilter(partObj) : false);
+      });
+
+      // Render side pill list
+      const listEl = document.getElementById(`anatomy-part-list`);
+      if (!listEl) return;
+      listEl.innerHTML = partsInView.map((p) => {
+        const activeAttr = p.id === selected.id ? `aria-current="true"` : ``;
+        const dimClass = matchesClueFilter(p) ? `` : ` is-dimmed`;
+        return `<button type="button" class="part-pill-btn${dimClass}" ${activeAttr} onclick="selectAnatomyPart('${p.id}')"><span class="part-code">${String(p.num).padStart(2, `0`)}</span><span>${p.title}</span></button>`;
+      }).join(``);
+    }
+
+    // Chapter 2: Evolution Functions
+    function getEvolutionSvg(stageId) {
+      if (stageId === `knot`) {
+        return `<svg viewBox="0 0 320 200" role="img" aria-label="結繩記事與岩刻示意圖">
+          <line x1="28" y1="36" x2="292" y2="36" stroke="var(--outline)" stroke-width="2.5" />
+          <line x1="76" y1="36" x2="76" y2="165" stroke="var(--secondary)" stroke-width="2" />
+          <circle cx="76" cy="84" r="9" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.5" />
+          <circle cx="76" cy="130" r="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="158" y1="36" x2="158" y2="174" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="158" cy="70" r="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+          <circle cx="158" cy="108" r="10" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.5" />
+          <circle cx="158" cy="146" r="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="242" y1="36" x2="242" y2="156" stroke="var(--secondary)" stroke-width="2" />
+          <circle cx="242" cy="94" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="160" y="190" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">大事打大結・小事打小結</text>
+        </svg>`;
+      }
+      if (stageId === `script`) {
+        return `<svg viewBox="0 0 320 200" role="img" aria-label="象形文字演進示意圖">
+          <rect x="26" y="36" width="80" height="106" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4" />
+          <circle cx="66" cy="84" r="20" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+          <circle cx="66" cy="84" r="4" fill="var(--tertiary)" />
+          <text x="66" y="130" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">日（象形）</text>
+          <path d="M114 88 L130 88" stroke="var(--outline)" stroke-width="1.5" />
+          <rect x="136" y="36" width="80" height="106" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4" />
+          <path d="M150 108 L164 70 L176 92 L188 64 L204 108 Z" fill="none" stroke="var(--secondary)" stroke-width="2" />
+          <text x="176" y="130" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">山（描摹）</text>
+          <path d="M224 88 L240 88" stroke="var(--outline)" stroke-width="1.5" />
+          <rect x="246" y="36" width="54" height="106" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4" />
+          <text x="273" y="92" font-family="var(--font-headline)" font-size="24" font-weight="600" fill="var(--on-surface)" text-anchor="middle">書</text>
+          <text x="273" y="130" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">漢字定型</text>
+          <text x="160" y="176" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">符號固定語言，使思想得以跨代留存</text>
+        </svg>`;
+      }
+      if (stageId === `early-media`) {
+        return `<svg viewBox="0 0 320 200" role="img" aria-label="甲骨與竹簡編聯示意圖">
+          <g>
+            <rect x="40" y="32" width="22" height="124" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+            <rect x="68" y="32" width="22" height="124" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+            <rect x="96" y="32" width="22" height="124" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+            <rect x="124" y="32" width="22" height="124" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+            <rect x="152" y="32" width="22" height="124" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4" />
+            <line x1="34" y1="60" x2="180" y2="60" stroke="var(--tertiary)" stroke-width="2" />
+            <line x1="34" y1="128" x2="180" y2="128" stroke="var(--tertiary)" stroke-width="2" />
+          </g>
+          <path d="M214 54 C214 38, 276 38, 276 54 L286 126 C268 152, 222 152, 204 126 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="245" y1="54" x2="245" y2="136" stroke="var(--outline-variant)" stroke-width="1.2" />
+          <line x1="224" y1="84" x2="266" y2="84" stroke="var(--outline-variant)" stroke-width="1.2" />
+          <text x="107" y="182" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">竹簡編冊</text>
+          <text x="245" y="182" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">龜甲刻字</text>
+        </svg>`;
+      }
+      if (stageId === `paper-parchment`) {
+        return `<svg viewBox="0 0 320 200" role="img" aria-label="紙張與折頁書冊示意圖">
+          <rect x="38" y="42" width="110" height="114" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+          <path d="M126 42 L148 64 L126 64 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+          <line x1="56" y1="82" x2="128" y2="82" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="56" y1="98" x2="128" y2="98" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="56" y1="114" x2="112" y2="114" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <rect x="176" y="44" width="52" height="112" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <rect x="228" y="44" width="52" height="112" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="228" y1="44" x2="228" y2="156" stroke="var(--tertiary)" stroke-width="2.5" />
+          <text x="93" y="182" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">植物纖維紙張</text>
+          <text x="228" y="182" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">摺頁裝訂冊子</text>
+        </svg>`;
+      }
+      if (stageId === `printing`) {
+        return `<svg viewBox="0 0 320 200" role="img" aria-label="活字印刷字模網格示意圖">
+          <rect x="64" y="30" width="192" height="132" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8" />
+          <rect x="78" y="44" width="36" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="122" y="44" width="36" height="44" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="166" y="44" width="36" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="210" y="44" width="32" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="78" y="96" width="36" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="122" y="96" width="36" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="166" y="96" width="36" height="44" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.2" />
+          <rect x="210" y="96" width="32" height="44" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2" />
+          <text x="96" y="72" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" text-anchor="middle">文</text>
+          <text x="140" y="72" font-family="var(--font-headline)" font-size="16" fill="var(--on-primary)" text-anchor="middle">字</text>
+          <text x="184" y="72" font-family="var(--font-headline)" font-size="16" fill="var(--on-surface)" text-anchor="middle">活</text>
+          <text x="184" y="124" font-family="var(--font-headline)" font-size="16" fill="var(--on-error)" text-anchor="middle">印</text>
+          <text x="160" y="184" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">單字字模自由排版，可重複印製千百冊</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 200" role="img" aria-label="現代精裝書與數位載體並存示意圖">
+        <rect x="44" y="42" width="96" height="118" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6" />
+        <rect x="44" y="42" width="14" height="118" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.4" />
+        <text x="98" y="98" font-family="var(--font-headline)" font-size="14" fill="var(--on-surface)" text-anchor="middle">現代紙本</text>
+        <rect x="172" y="48" width="104" height="112" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+        <rect x="184" y="60" width="80" height="78" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <path d="M196 108 Q208 86 220 108 T244 108" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+        <circle cx="224" cy="148" r="4" fill="var(--outline)" />
+        <text x="160" y="184" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">紙本工藝與電子書・有聲書多元共融</text>
+      </svg>`;
+    }
+
+    function selectEvolutionStage(idx) {
+      if (idx < 0 || idx >= EVOLUTION_STAGES.length) return;
+      appState.evolutionIndex = idx;
+      renderEvolution();
+      persistState();
+    }
+
+    function stepEvolution(delta) {
+      const next = appState.evolutionIndex + delta;
+      if (next >= 0 && next < EVOLUTION_STAGES.length) {
+        selectEvolutionStage(next);
+      }
+    }
+
+    function renderEvolution() {
+      const stage = EVOLUTION_STAGES[appState.evolutionIndex] || EVOLUTION_STAGES[0];
+      const rail = document.getElementById(`timeline-rail`);
+      if (rail) {
+        rail.innerHTML = EVOLUTION_STAGES.map((st, idx) => {
+          const selected = idx === appState.evolutionIndex ? `true` : `false`;
+          return `<button type="button" class="stage-btn" role="tab" aria-selected="${selected}" onclick="selectEvolutionStage(${idx})"><span class="stage-era">${st.era}</span><span class="stage-name">${st.name}</span></button>`;
+        }).join(``);
+      }
+
+      const svgBox = document.getElementById(`evolution-svg-box`);
+      const codeEl = document.getElementById(`evo-code`);
+      const tagEl = document.getElementById(`evo-material-tag`);
+      const titleEl = document.getElementById(`evo-title`);
+      const descEl = document.getElementById(`evo-desc`);
+      const breakEl = document.getElementById(`evo-breakthrough`);
+
+      if (svgBox) svgBox.innerHTML = getEvolutionSvg(stage.id);
+      if (codeEl) codeEl.textContent = `${stage.era} / 06`;
+      if (tagEl) tagEl.textContent = stage.materialTag;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (descEl) descEl.textContent = stage.desc;
+      if (breakEl) breakEl.textContent = stage.breakthrough;
+
+      const mPort = document.getElementById(`meter-portability`);
+      const vPort = document.getElementById(`val-portability`);
+      const mRep = document.getElementById(`meter-replication`);
+      const vRep = document.getElementById(`val-replication`);
+      const mAcc = document.getElementById(`meter-access`);
+      const vAcc = document.getElementById(`val-access`);
+
+      if (mPort) mPort.style.width = `${stage.portability}%`;
+      if (vPort) vPort.textContent = `${stage.portability}%`;
+      if (mRep) mRep.style.width = `${stage.replication}%`;
+      if (vRep) vRep.textContent = `${stage.replication}%`;
+      if (mAcc) mAcc.style.width = `${stage.access}%`;
+      if (vAcc) vAcc.textContent = `${stage.access}%`;
+
+      const prevBtn = document.getElementById(`evo-prev-btn`);
+      const nextBtn = document.getElementById(`evo-next-btn`);
+      if (prevBtn) prevBtn.disabled = appState.evolutionIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.evolutionIndex === EVOLUTION_STAGES.length - 1;
+
+      const tbody = document.getElementById(`evolution-table-body`);
+      if (tbody) {
+        tbody.innerHTML = EVOLUTION_STAGES.map((st, idx) => {
+          const rowClass = idx === appState.evolutionIndex ? ` class="is-active-row"` : ``;
+          return `<tr${rowClass}><td><strong>${st.name}</strong></td><td>${st.tableMedium}</td><td>${st.tableFeature}</td><td>${st.tableNext}</td></tr>`;
+        }).join(``);
+      }
+    }
+
+    // Chapter 3: Collections & Classification
+    function filterCollections(category) {
+      appState.collectionFilter = category;
+      const map = {
+        all: `col-all`,
+        visual: `col-visual`,
+        audio: `col-audio`,
+        digital: `col-digital`
+      };
+      Object.keys(map).forEach((key) => {
+        const btn = document.getElementById(map[key]);
+        if (btn) btn.setAttribute(`aria-pressed`, key === category ? `true` : `false`);
+      });
+      renderCollections();
+    }
+
+    function renderCollections() {
+      const grid = document.getElementById(`collection-grid`);
+      if (!grid) return;
+      grid.innerHTML = COLLECTION_TYPES.map((item) => {
+        const hiddenClass = (appState.collectionFilter === `all` || appState.collectionFilter === item.category) ? `` : ` is-hidden`;
+        return `<article class="collection-card${hiddenClass}">
+          <span class="mono-code">${item.code}</span>
+          <h3>${item.title}</h3>
+          <p class="muted-note" style="color: var(--on-surface);">${item.summary}</p>
+          <div class="collection-meta">
+            <span><strong>適合情境：</strong>${item.audience}</span>
+            <span><strong>愛護提示：</strong>${item.careTip}</span>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function selectDdcClass(code) {
+      appState.selectedDdcCode = code;
+      renderDdc();
+    }
+
+    function renderDdc() {
+      const strip = document.getElementById(`ddc-strip`);
+      if (strip) {
+        strip.innerHTML = CCS_CLASSES.map((c) => {
+          const pressed = c.code === appState.selectedDdcCode ? `true` : `false`;
+          return `<button type="button" class="ddc-btn" aria-pressed="${pressed}" onclick="selectDdcClass('${c.code}')"><span class="ddc-num">${c.code}</span><span class="ddc-name">${c.name}</span></button>`;
+        }).join(``);
+      }
+      const active = CCS_CLASSES.find((c) => c.code === appState.selectedDdcCode) || CCS_CLASSES[0];
+      const titleEl = document.getElementById(`ddc-selected-title`);
+      const codeEl = document.getElementById(`ddc-selected-code`);
+      const descEl = document.getElementById(`ddc-selected-desc`);
+      if (titleEl) titleEl.textContent = `${active.code} ${active.name}`;
+      if (codeEl) codeEl.textContent = `CLASS ${active.code}`;
+      if (descEl) descEl.textContent = active.desc;
+    }
+
+    function selectClassificationCase(caseId) {
+      appState.selectedCaseId = caseId;
+      renderClassificationCases();
+    }
+
+    function renderClassificationCases() {
+      const list = document.getElementById(`case-list`);
+      if (list) {
+        list.innerHTML = CLASSIFICATION_CASES.map((c) => {
+          const pressed = c.id === appState.selectedCaseId ? `true` : `false`;
+          return `<button type="button" class="case-btn" aria-pressed="${pressed}" onclick="selectClassificationCase('${c.id}')"><strong>${c.bookTitle}</strong><span class="muted-note">${c.shortHint}</span></button>`;
+        }).join(``);
+      }
+      const active = CLASSIFICATION_CASES.find((c) => c.id === appState.selectedCaseId) || CLASSIFICATION_CASES[0];
+      const numEl = document.getElementById(`case-class-num`);
+      const nameEl = document.getElementById(`case-class-name`);
+      const titleEl = document.getElementById(`case-book-title`);
+      const cluesEl = document.getElementById(`case-clues`);
+      const prinEl = document.getElementById(`case-principle`);
+
+      if (numEl) numEl.textContent = active.classNum;
+      if (nameEl) nameEl.textContent = active.className;
+      if (titleEl) titleEl.textContent = `${active.bookTitle} 的分類判斷`;
+      if (cluesEl) cluesEl.textContent = active.clues;
+      if (prinEl) prinEl.textContent = active.principle;
+    }
+
+    // Chapter 4: Care Scenarios & Pledges
+    function selectScenario(idx) {
+      if (idx < 0 || idx >= CARE_SCENARIOS.length) return;
+      appState.currentScenarioIdx = idx;
+      renderScenario();
+    }
+
+    function chooseScenarioOption(choiceIdx) {
+      const sc = CARE_SCENARIOS[appState.currentScenarioIdx];
+      if (!sc) return;
+      appState.scenarioAnswers[sc.id] = choiceIdx;
+      renderScenario();
+      persistState();
+    }
+
+    function renderScenario() {
+      const tabs = document.getElementById(`scenario-tabs`);
+      const badge = document.getElementById(`scenario-score-badge`);
+      const answeredCount = Object.keys(appState.scenarioAnswers).length;
+      if (badge) badge.textContent = `已探索 ${answeredCount} / ${CARE_SCENARIOS.length} 題`;
+
+      if (tabs) {
+        tabs.innerHTML = CARE_SCENARIOS.map((sc, idx) => {
+          const selected = idx === appState.currentScenarioIdx ? `true` : `false`;
+          const answeredClass = typeof appState.scenarioAnswers[sc.id] === `number` ? ` is-answered` : ``;
+          return `<button type="button" class="scenario-tab${answeredClass}" role="tab" aria-selected="${selected}" onclick="selectScenario(${idx})">Q${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      const sc = CARE_SCENARIOS[appState.currentScenarioIdx];
+      const promptEl = document.getElementById(`scenario-prompt`);
+      const choicesEl = document.getElementById(`scenario-choices`);
+      const fbPanel = document.getElementById(`scenario-feedback`);
+      const fbVerdict = document.getElementById(`feedback-verdict`);
+      const fbExplain = document.getElementById(`feedback-explain`);
+
+      if (!sc) return;
+      if (promptEl) promptEl.textContent = `${appState.currentScenarioIdx + 1}. ${sc.prompt}`;
+
+      const selectedChoice = appState.scenarioAnswers[sc.id];
+      if (choicesEl) {
+        choicesEl.innerHTML = sc.choices.map((ch, cIdx) => {
+          let cls = `choice-btn`;
+          if (selectedChoice === cIdx) {
+            cls += ch.correct ? ` is-correct` : ` is-incorrect`;
+          }
+          return `<button type="button" class="${cls}" onclick="chooseScenarioOption(${cIdx})">${ch.text}</button>`;
+        }).join(``);
+      }
+
+      if (fbPanel && fbVerdict && fbExplain) {
+        if (typeof selectedChoice === `number` && sc.choices[selectedChoice]) {
+          const chosen = sc.choices[selectedChoice];
+          fbPanel.style.display = `grid`;
+          fbPanel.classList.toggle(`is-warning`, !chosen.correct);
+          fbVerdict.textContent = chosen.correct ? `正確的愛書做法` : `這個動作容易傷到書本喔`;
+          fbExplain.textContent = chosen.explain;
+        } else {
+          fbPanel.style.display = `none`;
+        }
+      }
+    }
+
+    function togglePledge(pledgeId) {
+      const idx = appState.checkedPledges.indexOf(pledgeId);
+      if (idx === -1) {
+        appState.checkedPledges.push(pledgeId);
+      } else {
+        appState.checkedPledges.splice(idx, 1);
+      }
+      renderPledges();
+      persistState();
+    }
+
+    function handleResetPledges(btn) {
+      const statusEl = document.getElementById(`pledge-status-msg`);
+      const labelEl = btn.querySelector(`.btn-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (labelEl) labelEl.textContent = `再點一次確認重設`;
+        if (statusEl) statusEl.textContent = `若要清除所有已勾選項目，請再點一次「再點一次確認重設」。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (labelEl) labelEl.textContent = `重設檢核`;
+      appState.checkedPledges = [];
+      renderPledges();
+      persistState();
+      if (statusEl) statusEl.textContent = `已重設愛書實踐檢核表，可重新挑選你的日常行動。`;
+    }
+
+    function exportPledgeNote() {
+      const statusEl = document.getElementById(`pledge-status-msg`);
+      const selectedLabels = PLEDGE_ITEMS
+        .filter((p) => appState.checkedPledges.indexOf(p.id) !== -1)
+        .map((p, i) => `${i + 1}. ${p.label}`);
+
+      if (selectedLabels.length === 0) {
+        if (statusEl) statusEl.textContent = `請先勾選至少 1 項愛書行動，再匯出你的護書備忘。`;
+        return;
+      }
+
+      const content = `【我的圖書館愛書護書實踐清單】\n已完成確認：${selectedLabels.length} / ${PLEDGE_ITEMS.length} 項\n\n${selectedLabels.join(`\n`)}\n\n— 整理自《書的解剖、千年流轉與愛書之道》`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `love-books-pledge.txt`
+          });
+          if (statusEl) statusEl.textContent = `已匯出你的愛書實踐備忘（love-books-pledge.txt）。`;
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      if (statusEl) statusEl.textContent = `已整理 ${selectedLabels.length} 項護書承諾：${selectedLabels.join(` ／ `)}`;
+    }
+
+    function renderPledges() {
+      const list = document.getElementById(`pledge-list`);
+      const prog = document.getElementById(`pledge-progress-text`);
+      if (list) {
+        list.innerHTML = PLEDGE_ITEMS.map((item) => {
+          const checked = appState.checkedPledges.indexOf(item.id) !== -1 ? ` checked` : ``;
+          return `<li class="pledge-item"><label><input type="checkbox"${checked} onchange="togglePledge('${item.id}')"><span>${item.label}</span></label></li>`;
+        }).join(``);
+      }
+      if (prog) {
+        const count = appState.checkedPledges.length;
+        if (count === 0) {
+          prog.textContent = `尚未勾選行動項目 — 點選下方任一條開始記錄你的護書實踐。`;
+        } else if (count === PLEDGE_ITEMS.length) {
+          prog.textContent = `太棒了！你已全部確認 ${count} / ${PLEDGE_ITEMS.length} 項愛書護書行動。`;
+        } else {
+          prog.textContent = `目前已確認 ${count} / ${PLEDGE_ITEMS.length} 項愛書實踐行動。`;
+        }
+      }
+    }
+
+    // Initialization
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.evolutionIndex === `number` && saved.evolutionIndex >= 0 && saved.evolutionIndex < EVOLUTION_STAGES.length) {
+              appState.evolutionIndex = saved.evolutionIndex;
+            }
+            if (saved.scenarioAnswers && typeof saved.scenarioAnswers === `object`) {
+              appState.scenarioAnswers = saved.scenarioAnswers;
+            }
+            if (Array.isArray(saved.checkedPledges)) {
+              appState.checkedPledges = saved.checkedPledges;
+            }
+          }
+        }
+      } catch (err) {
+        // Proceed with initial default state
+      }
+
+      renderAnatomyParts();
+      renderEvolution();
+      renderCollections();
+      renderDdc();
+      renderClassificationCases();
+      renderScenario();
+      renderPledges();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Silent fallback
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
